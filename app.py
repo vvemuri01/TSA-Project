@@ -8,7 +8,7 @@ app = Flask(__name__, static_folder="site", static_url_path="")
 # Lets the server remember who is signed in
 app.secret_key = "change-this-to-any-long-random-text"
 
-# Create the accounts table the first time (no duplicate Gmails or usernames)
+# Create the accounts table the first time (no duplicate emails or usernames)
 with sqlite3.connect("accounts.db") as db:
     db.execute("""CREATE TABLE IF NOT EXISTS users (
         email TEXT PRIMARY KEY, first TEXT, last TEXT, age INTEGER, password TEXT,
@@ -24,9 +24,9 @@ def register():
     form = request.form
     if form["password"] != form["confirm"]:
         return 'Passwords do not match. <a href="/register.html">Try again</a>'
-    # Check the Gmail format on the server too
-    if not re.fullmatch(r"[a-z0-9.]{6,30}@gmail\.com", form["email"].lower()):
-        return 'Enter a valid Gmail address. <a href="/register.html">Try again</a>'
+    # Check the email looks like name@something.com
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[a-z]{2,}", form["email"].lower()):
+        return 'Enter a valid email address. <a href="/register.html">Try again</a>'
     # Check password strength on the server too
     if not re.fullmatch(r"(?=.*[A-Z])(?=.*[^A-Za-z0-9\s]).{7,}", form["password"]):
         return 'Password is too weak. <a href="/register.html">Try again</a>'
@@ -36,17 +36,17 @@ def register():
                        (form["email"].lower(), form["first"], form["last"], form["age"],
                         generate_password_hash(form["password"]), form["username"].strip()))
     except sqlite3.IntegrityError:
-        return 'That Gmail or username is already taken. <a href="/register.html">Try again</a>'
+        return 'That email or username is already taken. <a href="/register.html">Try again</a>'
     return redirect("/login.html")
 
-# Check the Gmail and password, then remember the user
+# Check the email and password, then remember the user
 @app.post("/login")
 def login():
     email = request.form["email"].lower()
     with sqlite3.connect("accounts.db") as db:
         row = db.execute("SELECT password, username FROM users WHERE email = ?", (email,)).fetchone()
     if row is None or not check_password_hash(row[0], request.form["password"]):
-        return 'Wrong Gmail or password. <a href="/login.html">Try again</a>', 401
+        return 'Wrong email or password. <a href="/login.html">Try again</a>', 401
     session["username"] = row[1]
     return redirect("/index.html")
 
