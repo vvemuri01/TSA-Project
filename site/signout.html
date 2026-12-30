@@ -7,7 +7,16 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Message and a backup link -->
-  <p>You have signed out. <a href="login.html">Go to login</a></p>
+  <p><span id="message">Signing out...</span> <a href="login.html">Go to login</a></p>
+
+  <script>
+    // Sign out, then show which account was signed out
+    fetch("/logout", { method: "POST" })
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById("message").textContent =
+          data.username ? "You have signed out of " + data.username + "." : "You are signed out.";
+      });
+  </script>
 </body>
 </html>

@@ -13,6 +13,8 @@
     /* Button and sign-in line */
     button { width: 100%; padding: 13px; background: #064e3b; color: white; border: 0; border-radius: 4px; font-size: 16px; cursor: pointer; }
     p { text-align: center; font-size: 14px; }
+    /* Tiny red warning under a box */
+    small { display: block; color: #c00; font-size: 12px; margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -23,10 +25,32 @@
     <label>Age <input type="number" name="age" min="1" max="120" placeholder="Enter your age..." required></label>
     <label>Username <input type="text" name="username" placeholder="Enter a username..." required></label>
     <label>Gmail <input type="email" name="email" pattern="[A-Za-z0-9.]{6,30}@gmail\.com" title="6-30 letters, numbers or dots, then @gmail.com" placeholder="Enter your Gmail..." required></label>
-    <label>Password <input type="password" name="password" minlength="6" placeholder="Enter your password..." required></label>
-    <label>Confirm password <input type="password" name="confirm" minlength="6" placeholder="Enter your password again..." required></label>
+    <label>Password <input type="password" name="password" placeholder="7+ characters, 1 capital, 1 special" required>
+      <small id="passError" aria-live="polite"></small></label>
+    <label>Confirm password <input type="password" name="confirm" placeholder="Enter your password again..." required>
+      <small id="confirmError" aria-live="polite"></small></label>
     <button type="submit">Sign up</button>
     <p>Already have an account? <a href="login.html">Sign in</a></p>
   </form>
+
+  <script>
+    const form = document.querySelector("form");
+    const passError = document.getElementById("passError");
+    const confirmError = document.getElementById("confirmError");
+
+    // Check the passwords before the form is sent
+    form.addEventListener("submit", function (event) {
+      const password = form.elements.password.value;
+      // Needs a capital, a special character and at least 7 characters
+      const strong = /^(?=.*[A-Z])(?=.*[^A-Za-z0-9\s]).{7,}$/.test(password);
+      const matches = password === form.elements.confirm.value;
+
+      passError.textContent = strong ? "" : "Use 7+ characters with 1 capital and 1 special character.";
+      confirmError.textContent = matches ? "" : "Passwords do not match.";
+
+      // Stay on this page if something is wrong
+      if (!strong || !matches) event.preventDefault();
+    });
+  </script>
 </body>
 </html>
