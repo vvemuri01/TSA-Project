@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <style>
+    /* Page uses your site's colors */
+    body { background: linear-gradient(135deg, #d9f99d, #67e8f9); min-height: 100vh; font-family: "Trebuchet MS", Arial, sans-serif; margin: 0; padding: 20px; box-sizing: border-box; color: #064e3b; }
+    /* Narrow white card */
+    form { background: white; max-width: 360px; margin: 0 auto; padding: 24px 20px; border-radius: 4px; }
+    /* Labels and gray boxes */
+    label { display: block; margin-bottom: 20px; }
+    input { display: block; width: 100%; box-sizing: border-box; margin-top: 10px; padding: 12px; background: #eee; border: 1px solid #ccc; border-radius: 4px; }
+    /* Button and sign-in line */
+    button { width: 100%; padding: 13px; background: #064e3b; color: white; border: 0; border-radius: 4px; font-size: 16px; cursor: pointer; }
+    p { text-align: center; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <!-- Sign-up form that sends to app.py -->
+  <form action="/register" method="post">
+    <label>First name <input type="text" name="first" placeholder="Enter your first name..." required></label>
+    <label>Last name <input type="text" name="last" placeholder="Enter your last name..." required></label>
+    <label>Age <input type="number" name="age" min="1" max="120" placeholder="Enter your age..." required></label>
+    <label>Username <input type="text" name="username" placeholder="Enter a username..." required></label>
+    <label>Gmail <input type="email" name="email" pattern="[A-Za-z0-9.]{6,30}@gmail\.com" title="6-30 letters, numbers or dots, then @gmail.com" placeholder="Enter your Gmail..." required></label>
+    <label>Password <input type="password" name="password" minlength="6" placeholder="Enter your password..." required></label>
+    <label>Confirm password <input type="password" name="confirm" minlength="6" placeholder="Enter your password again..." required></label>
+    <button type="submit">Sign up</button>
+    <p>Already have an account? <a href="login.html">Sign in</a></p>
+  </form>
+</body>
+</html>

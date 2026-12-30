@@ -1,0 +1,36 @@
+/* Page background */
+body { font-family: "Trebuchet MS", Arial, sans-serif; margin: 0; min-height: 100vh; background: linear-gradient(135deg, #d9f99d, #67e8f9); color: #064e3b; }
+
+/* Dark top bar */
+header { display: flex; align-items: center; gap: 20px; padding: 15px 20px; background:     #1E293B; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+
+/* Big title box */
+header h2 { flex: 1; text-align: center; margin: 0; padding: 18px; font-size: 32px; color: #064e3b; background: #ffffa9; border-radius: 16px; }
+
+/* Rounded buttons for links and Account */
+nav { display: flex; gap: 10px; }
+nav a, .account summary { background: white; color: #064e3b; padding: 10px 20px; border-radius: 30px; text-decoration: none; font-weight: bold; transition: 0.2s; }
+
+/* Buttons lift and change color on hover */
+nav a:hover, .account summary:hover { background: #fde047; transform: translateY(-3px); }
+
+/* Account dropdown */
+.account { position: relative; }
+.account summary { cursor: pointer; }
+.account a { position: absolute; right: 0; top: 45px; background: white; color: #064e3b; padding: 10px 15px; border-radius: 10px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+
+/* White card for your content */
+p { background: white; max-width: 600px; margin: 40px auto; padding: 30px; border-radius: 16px; box-shadow: 0 6px 16px rgba(0,0,0,0.15); text-align: center; }
+
+/* Alignment for sources */
+p.sources { text-align: left; font-size: 22px; line-height: 1.6;}
+
+/* One box around the heading and info */
+.left { flex: 1; background: white; padding: 30px; border-radius: 16px; }
+.left h1 { margin-top: 0; }
+.left p { margin: 0; padding: 0; box-shadow: none; text-align: left; max-width: none; }
+
+/* Side by side layout and the login box */
+.split { display: flex; align-items: flex-start; gap: 40px; padding: 40px; }
+.login { background: white; width: 300px; padding: 30px; border-radius: 16px; }
+.login input { display: block; width: 100%; box-sizing: border-box; margin: 5px 0 15px; padding: 8px; }
