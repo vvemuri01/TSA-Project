@@ -27,6 +27,9 @@ def register():
     # Check the Gmail format on the server too
     if not re.fullmatch(r"[a-z0-9.]{6,30}@gmail\.com", form["email"].lower()):
         return 'Enter a valid Gmail address. <a href="/register.html">Try again</a>'
+    # Check password strength on the server too
+    if not re.fullmatch(r"(?=.*[A-Z])(?=.*[^A-Za-z0-9\s]).{7,}", form["password"]):
+        return 'Password is too weak. <a href="/register.html">Try again</a>'
     try:
         with sqlite3.connect("accounts.db") as db:
             db.execute("INSERT INTO users VALUES (?, ?, ?, ?, ?, ?)",
@@ -43,7 +46,7 @@ def login():
     with sqlite3.connect("accounts.db") as db:
         row = db.execute("SELECT password, username FROM users WHERE email = ?", (email,)).fetchone()
     if row is None or not check_password_hash(row[0], request.form["password"]):
-        return 'Wrong Gmail or password. <a href="/login.html">Try again</a>'
+        return 'Wrong Gmail or password. <a href="/login.html">Try again</a>', 401
     session["username"] = row[1]
     return redirect("/index.html")
 
@@ -56,9 +59,5 @@ def me():
 @app.post("/logout")
 def logout():
     return {"username": session.pop("username", None)}
-    
- # Check password strength on the server too
-if not re.fullmatch(r"(?=.*[A-Z])(?=.*[^A-Za-z0-9\s]).{7,}", form["password"]):
-    return 'Password is too weak. <a href="/register.html">Try again</a>'
 
 app.run()

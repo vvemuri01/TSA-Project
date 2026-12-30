@@ -19,10 +19,28 @@
     <form class="login" action="/login" method="post">
       <label>Gmail <input type="email" name="email" required></label>
       <label>Password <input type="password" name="password" required></label>
+      <!-- Tiny red error message -->
+      <small id="error" aria-live="polite" style="display:block; color:#c00; margin-bottom:10px;"></small>
       <button type="submit">Log in</button>
-      <!-- Link to the sign-up page -->
       <a href="register.html">Create an account</a>
     </form>
   </div>
+
+  <script>
+    const form = document.querySelector("form");
+    const error = document.getElementById("error");
+
+    // Send the form in the background so the page does not change
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      const response = await fetch("/login", { method: "POST", body: new FormData(form) });
+
+      if (response.ok) {
+        window.location.href = "/index.html";
+      } else {
+        error.textContent = "Wrong Gmail or password.";
+      }
+    });
+  </script>
 </body>
 </html>
